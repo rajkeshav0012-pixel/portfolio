@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import profileImg from './assets/profile.png';
 import { 
   Mail, 
+  Phone, 
   ExternalLink, 
   Code2, 
   Server, 
@@ -170,6 +171,7 @@ function App() {
             <a href="#projects" className="text-sm font-medium text-slate-300 hover:text-white hover:underline hover:underline-offset-4 decoration-indigo-500 transition-colors">Projects</a>
             <a href="#experience" className="text-sm font-medium text-slate-300 hover:text-white hover:underline hover:underline-offset-4 decoration-indigo-500 transition-colors">Experience</a>
             <a href="#achievements" className="text-sm font-medium text-slate-300 hover:text-white hover:underline hover:underline-offset-4 decoration-indigo-500 transition-colors">Achievements</a>
+            <a href="#contact" className="text-sm font-medium text-slate-300 hover:text-white hover:underline hover:underline-offset-4 decoration-indigo-500 transition-colors">Contact</a>
           </nav>
         </div>
       </header>
@@ -209,12 +211,6 @@ function App() {
               >
                 View My Projects
                 <ArrowUpRight className="w-5 h-5" />
-              </a>
-              <a 
-                href="mailto:rajkeshav0012@gmail.com" 
-                className="px-8 py-4 rounded-xl bg-slate-900 text-slate-200 font-semibold border border-slate-800 hover:bg-slate-800 hover:text-white transition-all"
-              >
-                Let's Talk
               </a>
             </div>
             
@@ -695,7 +691,54 @@ function App() {
         </div>
       </section>
 
+      {/* Contact Section */}
+      <section id="contact" className="py-24 relative overflow-hidden border-t border-slate-900">
+        {/* Glow Sphere */}
+        <div className="absolute top-[20%] right-[5%] w-80 h-80 bg-indigo-900/10 rounded-full blur-[100px] pointer-events-none" />
+        
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <h2 className="text-4xl font-bold font-heading text-white">Get In Touch</h2>
+            <div className="h-1.5 w-16 bg-indigo-500 rounded-full mx-auto" />
+            <p className="text-slate-400">Feel free to reach out for collaborations, internships, or development opportunities.</p>
+          </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            {/* Email Card */}
+            <div className="glow-card p-8 rounded-2xl flex flex-col items-center text-center space-y-4">
+              <div className="p-4 bg-indigo-600/10 border border-indigo-500/20 text-indigo-400 rounded-xl">
+                <Mail className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-bold text-white font-heading">Email</h3>
+              <a href="mailto:rajkeshav0012@gmail.com" className="text-sm font-semibold text-slate-300 hover:text-indigo-400 transition-colors">
+                rajkeshav0012@gmail.com
+              </a>
+            </div>
+
+            {/* Phone Card */}
+            <div className="glow-card p-8 rounded-2xl flex flex-col items-center text-center space-y-4">
+              <div className="p-4 bg-indigo-600/10 border border-indigo-500/20 text-indigo-400 rounded-xl">
+                <Phone className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-bold text-white font-heading">Phone</h3>
+              <a href="tel:+916207991805" className="text-sm font-semibold text-slate-300 hover:text-indigo-400 transition-colors">
+                +91-6207991805
+              </a>
+            </div>
+
+            {/* Location Card */}
+            <div className="glow-card p-8 rounded-2xl flex flex-col items-center text-center space-y-4">
+              <div className="p-4 bg-indigo-600/10 border border-indigo-500/20 text-indigo-400 rounded-xl">
+                <MapPin className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-bold text-white font-heading">Location</h3>
+              <p className="text-sm font-semibold text-slate-300">
+                Ranchi, Jharkhand, India
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="mt-auto border-t border-slate-900 bg-slate-950 py-8">

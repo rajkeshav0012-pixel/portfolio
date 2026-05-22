@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import profileImg from './assets/profile.png';
 import { 
   Mail, 
-  Phone, 
   ExternalLink, 
   Code2, 
   Server, 
@@ -10,13 +9,10 @@ import {
   Wrench, 
   Award, 
   Calendar, 
-  MapPin, 
   GraduationCap, 
-  Send, 
   Cpu, 
   Layers, 
   Terminal, 
-  CheckCircle2, 
   User, 
   ArrowUpRight 
 } from 'lucide-react';
@@ -76,9 +72,7 @@ function App() {
   const [textIndex, setTextIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+
 
   const roles = [
     'Full-Stack Developer',
@@ -158,20 +152,7 @@ function App() {
     ? projects 
     : projects.filter(p => p.category === activeTab);
 
-  // Form Submit Handler
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formState.name || !formState.email || !formState.message) return;
-    
-    setIsSubmitting(true);
-    // Simulate API request
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setFormSubmitted(true);
-      setFormState({ name: '', email: '', message: '' });
-      setTimeout(() => setFormSubmitted(false), 5000);
-    }, 1200);
-  };
+
 
   return (
     <div className="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
@@ -188,7 +169,6 @@ function App() {
             <a href="#projects" className="text-sm font-medium text-slate-300 hover:text-white hover:underline hover:underline-offset-4 decoration-indigo-500 transition-colors">Projects</a>
             <a href="#experience" className="text-sm font-medium text-slate-300 hover:text-white hover:underline hover:underline-offset-4 decoration-indigo-500 transition-colors">Experience</a>
             <a href="#achievements" className="text-sm font-medium text-slate-300 hover:text-white hover:underline hover:underline-offset-4 decoration-indigo-500 transition-colors">Achievements</a>
-            <a href="#contact" className="px-5 py-2.5 rounded-full bg-indigo-600/90 text-white text-sm font-semibold hover:bg-indigo-500 border border-indigo-500/20 shadow-lg shadow-indigo-600/10 hover:shadow-indigo-500/20 hover:scale-105 transition-all">Get in Touch</a>
           </nav>
         </div>
       </header>
@@ -230,7 +210,7 @@ function App() {
                 <ArrowUpRight className="w-5 h-5" />
               </a>
               <a 
-                href="#contact" 
+                href="mailto:rajkeshav0012@gmail.com" 
                 className="px-8 py-4 rounded-xl bg-slate-900 text-slate-200 font-semibold border border-slate-800 hover:bg-slate-800 hover:text-white transition-all"
               >
                 Let's Talk
@@ -714,140 +694,7 @@ function App() {
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-24 relative overflow-hidden">
-        <div className="absolute top-[20%] right-[5%] w-80 h-80 bg-indigo-900/10 rounded-full blur-[100px] pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <h2 className="text-4xl font-bold font-heading text-white">Get In Touch</h2>
-            <div className="h-1.5 w-16 bg-indigo-500 rounded-full mx-auto" />
-            <p className="text-slate-400">Let's discuss technical collaborations, internship opportunities, or development projects.</p>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto">
-            
-            {/* Contact Details */}
-            <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
-              <div className="glow-card p-8 rounded-2xl space-y-8 flex-1">
-                <h3 className="text-2xl font-bold text-white font-heading">Contact Details</h3>
-                
-                <div className="space-y-6">
-                  {/* Email */}
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 bg-slate-900 border border-slate-800 text-indigo-400 rounded-xl">
-                      <Mail className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="block text-xs text-slate-500 uppercase tracking-wider font-semibold">Email</span>
-                      <a href="mailto:rajkeshav0012@gmail.com" className="font-semibold text-slate-200 hover:text-indigo-400 transition-colors">
-                        rajkeshav0012@gmail.com
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Phone */}
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 bg-slate-900 border border-slate-800 text-indigo-400 rounded-xl">
-                      <Phone className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="block text-xs text-slate-500 uppercase tracking-wider font-semibold">Phone</span>
-                      <a href="tel:+916207991805" className="font-semibold text-slate-200 hover:text-indigo-400 transition-colors">
-                        +91-6207991805
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Location */}
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 bg-slate-900 border border-slate-800 text-indigo-400 rounded-xl">
-                      <MapPin className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="block text-xs text-slate-500 uppercase tracking-wider font-semibold">Location</span>
-                      <span className="font-semibold text-slate-200">
-                        Ranchi, Jharkhand, India
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="border-t border-slate-900/60 pt-6">
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    Connecting with engineering groups to work on open-source packages and systems integration.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Interactive Contact Form */}
-            <div className="lg:col-span-7">
-              <div className="glow-card p-8 rounded-2xl">
-                <form onSubmit={handleFormSubmit} className="space-y-6">
-                  <div>
-                    <label htmlFor="name" className="block text-xs text-slate-400 font-semibold uppercase tracking-wider mb-2">Name</label>
-                    <input 
-                      type="text" 
-                      id="name"
-                      required
-                      value={formState.name}
-                      onChange={(e) => setFormState(prev => ({ ...prev, name: e.target.value }))}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm"
-                      placeholder="Your Name"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-xs text-slate-400 font-semibold uppercase tracking-wider mb-2">Email Address</label>
-                    <input 
-                      type="email" 
-                      id="email"
-                      required
-                      value={formState.email}
-                      onChange={(e) => setFormState(prev => ({ ...prev, email: e.target.value }))}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm"
-                      placeholder="you@example.com"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="message" className="block text-xs text-slate-400 font-semibold uppercase tracking-wider mb-2">Message</label>
-                    <textarea 
-                      id="message"
-                      rows={5}
-                      required
-                      value={formState.message}
-                      onChange={(e) => setFormState(prev => ({ ...prev, message: e.target.value }))}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm resize-none"
-                      placeholder="Your message here..."
-                    />
-                  </div>
-
-                  <button 
-                    type="submit" 
-                    disabled={isSubmitting}
-                    className="w-full py-4 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-indigo-600/10 hover:shadow-indigo-500/25 active:scale-[0.98] disabled:opacity-50"
-                  >
-                    {isSubmitting ? (
-                      <span className="border-2 border-white/30 border-t-white h-5 w-5 rounded-full animate-spin" />
-                    ) : formSubmitted ? (
-                      <>
-                        <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                        Message Sent Successfully!
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-4 h-4" />
-                        Send Message
-                      </>
-                    )}
-                  </button>
-                </form>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
 
       {/* Footer */}
       <footer className="mt-auto border-t border-slate-900 bg-slate-950 py-8">

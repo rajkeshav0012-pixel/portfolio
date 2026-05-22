@@ -9,6 +9,7 @@ import {
   Wrench, 
   Award, 
   Calendar, 
+  MapPin, 
   GraduationCap, 
   Cpu, 
   Layers, 
